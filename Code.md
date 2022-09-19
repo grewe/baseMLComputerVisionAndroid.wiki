@@ -1,8 +1,7 @@
 # Code Explanation
 This code is taken from a OLDER Tensorflow android example and modified.  
 
-There are 3 main operations this code will perform in terms of Computer Vision represented by the Interface's 3 buttons:
-"Flowers", "Localize" and "IP"  shown in the simple interface.
+### There are 3 main operations this code will perform in terms of Computer Vision represented by the Interface's 3 buttons: "Flowers", "Localize" and "IP"  shown in the simple interface.  The ML models used here are not well trained but, are used for discussion of creating a base ML computer vision Android application that can launch a classification model, an object detection model and do some base image processing.
 
 
 ![image](https://user-images.githubusercontent.com/11790686/191135913-a36538d4-b1f6-4534-9860-43d2d5c8f155.png)
@@ -27,7 +26,7 @@ When this button is hit it brings up the [edu.ilab.cs663.localize.DetectorActivi
 ![image](https://user-images.githubusercontent.com/11790686/191136330-df24b281-e1be-4799-846b-55011c780a54.png)
 
 
-What this shows is the application of a Object Detection model (specifically MobileNet architecture-small network)  to detect one of the COCO objects like person, dog, airplane, etc (COCO is a dataset of common objects, the earlier version with only 80 objects)  (see [labelmap.txt](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/assets/labelmap.txt) in the assets folder)  on the images being captured by the application in the preview window.  NOTE in this case it is detecting not one but 2 people, actually this is the same person see how the bounding boxes over lap, but, it is including more of the person in one case and in the other just the head.
+What this shows is the application of a Object Detection model (specifically MobileNet architecture-small network)  to detect one of the COCO objects like person, dog, airplane, etc (COCO is a dataset of common objects, the earlier version with only 80 objects)  (see [labelmap.txt](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/assets/labelmap.txt) in the assets folder)  on the images being captured by the application in the preview window.  NOTE in this case it is detecting not one but 2 people, actually this is the same person see how the bounding boxes over lap, but, it is including more of the person in one case and in the other just the head.  Oddly this (not so good model) thinks the large bounding box has a refrigerator in it. In all cases the certainty is not very high (but, it is more certain there is a refrigerator than a person--yikes!  someone retrain this model!)
 
 Read about the DetectorActivity.
 
