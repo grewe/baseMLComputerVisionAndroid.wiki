@@ -9,24 +9,24 @@ There are 3 main operations this code will perform in terms of Computer Vision r
 
 
 ## Classification ("Flowers")
-When this button is hit it brings up the edu.ilab.cs663.classification.ClassifierActivity.java Activity interface who's interface looks like:
+When this button is hit it brings up the [edu.ilab.cs663.localize.ClassifierActivity.java](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/java/edu/ilab/cs663/classification/CameraActivity.java) Activity interface who's interface looks like:
 
 ![image](https://user-images.githubusercontent.com/11790686/191135873-2a2589a8-5b97-471b-aad2-f8680fa677b7.png)
 
 
-What this shows is the application of a CNN model to detect "flowers" (tulips, daisies, roses,etc)  on the images being captured by the application in the preview window.  NOTE at the bottom is the classification... this is saying I am a daisy with 45% and rose with 44% ---so it is kind of silly but, it is trying to say what are the most likely flowers (I guess I look most like a daisy --white shirt?).
+What this shows is the application of a CNN model to detect "flowers" (daisy, dandelion,roses,sunflowers,tulips -- see [labels.txt](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/assets/labels.txt) in the assets folder)  on the images being captured by the application in the preview window.  NOTE at the bottom is the classification... this is saying I am a daisy with 45% and rose with 44% ---so it is kind of silly but, it is trying to say what are the most likely flowers (I guess I look most like a daisy --white shirt?).
 
 Read about the ClassifierActivity
 
 
 
 ## Detection ("Localize")
-When this button is hit it brings up the edu.ilab.cs663.localize.DetectorActivity.java Activity interface who's interface looks like:
+When this button is hit it brings up the [edu.ilab.cs663.localize.DetectorActivity.java](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/java/edu/ilab/cs663/localize/DetectorActivity.java) Activity interface who's interface looks like:
 
 
 ![image](https://user-images.githubusercontent.com/11790686/191136330-df24b281-e1be-4799-846b-55011c780a54.png)
 
 
-What this shows is the application of a Object Detection model (specifically MobileNet architecture-small network)  to detect one of the COCO objects (COCO is a dataset of common objects)  (tulips, daisies, roses,etc)  on the images being captured by the application in the preview window.  NOTE at the bottom is the classification... this is saying I am a daisy with 45% and rose with 44% ---so it is kind of silly but, it is trying to say what are the most likely flowers (I guess I look most like a daisy --white shirt?).
+What this shows is the application of a Object Detection model (specifically MobileNet architecture-small network)  to detect one of the COCO objects like person, dog, airplane, etc (COCO is a dataset of common objects, the earlier version with only 80 objects)  (see [labelmap.txt](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/assets/labelmap.txt) in the assets folder)  on the images being captured by the application in the preview window.  NOTE at the bottom is the classification... this is saying I am a daisy with 45% and rose with 44% ---so it is kind of silly but, it is trying to say what are the most likely flowers (I guess I look most like a daisy --white shirt?).
 
-Read about the ClassifierActivity
+Read about the DetectorActivity
