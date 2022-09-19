@@ -27,6 +27,15 @@ When this button is hit it brings up the [edu.ilab.cs663.localize.DetectorActivi
 ![image](https://user-images.githubusercontent.com/11790686/191136330-df24b281-e1be-4799-846b-55011c780a54.png)
 
 
-What this shows is the application of a Object Detection model (specifically MobileNet architecture-small network)  to detect one of the COCO objects like person, dog, airplane, etc (COCO is a dataset of common objects, the earlier version with only 80 objects)  (see [labelmap.txt](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/assets/labelmap.txt) in the assets folder)  on the images being captured by the application in the preview window.  NOTE at the bottom is the classification... this is saying I am a daisy with 45% and rose with 44% ---so it is kind of silly but, it is trying to say what are the most likely flowers (I guess I look most like a daisy --white shirt?).
+What this shows is the application of a Object Detection model (specifically MobileNet architecture-small network)  to detect one of the COCO objects like person, dog, airplane, etc (COCO is a dataset of common objects, the earlier version with only 80 objects)  (see [labelmap.txt](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/assets/labelmap.txt) in the assets folder)  on the images being captured by the application in the preview window.  NOTE in this case it is detecting not one but 2 people, actually this is the same person see how the bounding boxes over lap, but, it is including more of the person in one case and in the other just the head.
 
-Read about the DetectorActivity
+Read about the DetectorActivity.
+
+
+## ImageProcessing ("IP")
+When this button is hit it brings up the [edu.ilab.cs663.localize.EdgeDetectorActivity.java](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/java/edu/ilab/cs663/edge/EdgeDetectorActivity.java) Activity interface who's interface looks like:
+
+![image](https://user-images.githubusercontent.com/11790686/191137185-c3da3876-fd1d-4bf2-aaff-86af591c33f2.png)
+
+This is doing some very SIMPLE image processing and simply is converting the color image to a greyscale image.  It is the Starting code to then continue to create an edge detected image of this grey scale image (something you can finish).
+
