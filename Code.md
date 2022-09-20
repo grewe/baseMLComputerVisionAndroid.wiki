@@ -15,7 +15,7 @@ When this button is hit it brings up the [edu.ilab.cs663.localize.ClassifierActi
 
 What this shows is the application of a CNN model to detect "flowers" (daisy, dandelion,roses,sunflowers,tulips -- see [labels.txt](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/assets/labels.txt) in the assets folder)  on the images being captured by the application in the preview window.  NOTE at the bottom is the classification... this is saying I am a daisy with 45% and rose with 44% ---so it is kind of silly but, it is trying to say what are the most likely flowers (I guess I look most like a daisy --white shirt?).
 
-Read about the [ClassifierActivity](https://github.com/grewe/baseMLComputerVisionAndroid/wiki/Classifier-Interface-Activity)
+### **Read about the [ClassifierActivity](https://github.com/grewe/baseMLComputerVisionAndroid/wiki/Classifier-Interface-Activity)**
 
 
 
