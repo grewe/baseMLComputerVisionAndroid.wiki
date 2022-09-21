@@ -28,9 +28,9 @@ The CameraActivity class is responsible for actually capturing the images shown 
 
 The **processImage ** method  is the MAIN method for any processing of the image.  As can be seen from the comments before this method it is using an ML model to perform classification.  The first part of this method grabs the rgbImage captured and being displayed in the preview as shown here.  This is the line of code that reads
 
-**`rgbFrameBitmap.setPixels(getRgbBytes(),0,0,previewWidth, 0,0,previewWidth,previewWidth);`** 
+**`rgbFrameBitmap.setPixels(getRgbBytes(),0,0,previewWidth, 0,0,previewWidth,previewHeight);`** 
 
-**This line of code will read in the image being display (that was captured) AND resize it to previewWidth x previewWidth in size.**
+**This line of code will read in the image being display (that was captured) AND resize it to previewWidth x previewHeight in size.**
 
 ![image](https://user-images.githubusercontent.com/11790686/191138669-9d489ba9-e938-4e4b-a908-fa07a2f6295b.png)
 
