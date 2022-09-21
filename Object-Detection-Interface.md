@@ -15,6 +15,17 @@ What this shows is the application of a Object Detection model (specifically Mob
 
 ### This is the base Activity class in this application dealing with Detection (called localization by the Button interface).  See above for an example of this activity running.   All of the code is available in the [localize](https://github.com/grewe/baseMLComputerVisionAndroid/tree/master/app/src/main/java/edu/ilab/cs663/localize) package. 
 
+## DetectorActivity creates an instance of Detector representing the Object Detection Model
+
+The follow line of code from DetectorActivity shows how the [TFLiteObjectDetectionAPIModel](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/java/edu/ilab/cs663/localize/tflite/TFLiteObjectDetectionAPIModel.java)   instance is created from the [detect.tflite](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/assets/detect.tflite) model file.
+` detector =
+          TFLiteObjectDetectionAPIModel.create(
+              getAssets(),
+              TF_OD_API_MODEL_FILE,
+              TF_OD_API_LABELS_FILE,
+              TF_OD_API_INPUT_SIZE,
+              TF_OD_API_IS_QUANTIZED);`
+
 ## DetectorActivity extends [edu.ilab.cs663.localize.CameraActivity](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/java/edu/ilab/cs663/localize/CameraActivity.java)  
 > > ### --note while it is more or less the same as the CameraActivity class in classify package it is a different class.
 
@@ -47,13 +58,17 @@ NEXT, the lines of code found in the orange box are a somewhat unusual way (usin
 
 
 
-## processImage method - second step optional add further preprocessing  & call the classifier model's recognizeImage method to run through model
-NEXT, the following screenshot of the code shows that there is a place you might insert your own precprocessing code
-and this is followed by calling the recognizeImage method of the [Classifier ](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/java/edu/ilab/cs663/classification/tflite/Classifier.java)class
+## processImage method - second step optional add further preprocessing  & call the detectors model's recognizeImage 
+FIRST as shown in blue, the following screenshot of the code shows that there is a place you might insert your own precprocessing code
+and this is followed by the line of code in the green box calling the recognizeImage method of the [Detector ](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/java/edu/ilab/cs663/classification/tflite/Classifier.java)class
 which returns a set of "results".   Read the code base more to understand.
 
+NEXT, in purple, there is code setup to draw bounding boxes of any detections in a Java Canvas window that will be overlayed on top of the displayed image.
 
-![image](https://user-images.githubusercontent.com/11790686/191142838-775f7acf-b9d6-450a-8d89-a739e0fe2e91.png)
+LAST, in this code block in purple is code to read in the threshold that will be used to select if detections are good based on their confidence/certainty levels.
+
+
+![image](https://user-images.githubusercontent.com/11790686/191391571-f2c4a8de-6625-45b7-ac89-e45a53b1b730.png)
 
 
 
