@@ -24,13 +24,13 @@ The CameraActivity class is responsible for actually capturing the images shown 
 
 
 
-## processImage method - first step, grab image captures and resize
+## processImage method - first step, grab image captures 
 
 The **processImage ** method  is the MAIN method for any processing of the image.  As can be seen from the comments before this method it is using an ML model to perform classification.  The first part of this method grabs the rgbImage captured and being displayed in the preview as shown here.  This is the line of code that reads
 
 **`rgbFrameBitmap.setPixels(getRgbBytes(),0,0,previewWidth, 0,0,previewWidth,previewHeight);`** 
 
-**This line of code will read in the image being display (that was captured) AND resize it to previewWidth x previewHeight in size.**
+**This line of code will read in the image being display (that was captured) AND it will be previewWidth x previewHeight in size.**
 
 ![image](https://user-images.githubusercontent.com/11790686/191138669-9d489ba9-e938-4e4b-a908-fa07a2f6295b.png)
 
@@ -40,6 +40,8 @@ The **processImage ** method  is the MAIN method for any processing of the image
 NEXT, the following screenshot of the code shows that there is a place you might insert your own precprocessing code
 and this is followed by calling the recognizeImage method of the [Classifier ](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/java/edu/ilab/cs663/classification/tflite/Classifier.java)class
 which returns a set of "results".   Read the code base more to understand.
+
+> > > ####  **SPECIAL NOTE: The classifier.recognizeImage  will as part of its work will resize the image given it to the appropriately define input size needed by the model before running it through the model.  This is done by a call to the Classifier's  loadImage(final Bitmap bitmap, int sensorOrientation) which will not only correct for size but, rotate the image as necessary depending on the orientation of the mobile device**
 
 
 ![image](https://user-images.githubusercontent.com/11790686/191142838-775f7acf-b9d6-450a-8d89-a739e0fe2e91.png)
