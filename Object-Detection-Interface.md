@@ -93,4 +93,4 @@ As can be seen the next block of code runs in its own thread to display the reco
 
 
 ## processImage method - the rest of the method
-The rest of the method was the start of some code I wrote to interface with Google cloud to store information on a backend --you can simply ignore that code, leave it alone (if you wondered this is why the application has a login button never discussed).
+There is OTHER code in this method I am not showing --it is not important and belongs to the start of a different code base.  I have discussed above the main blocks of code that you should understand
