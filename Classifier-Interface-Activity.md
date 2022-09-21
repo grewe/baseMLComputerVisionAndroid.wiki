@@ -1,16 +1,16 @@
 # [ClassifierActivity](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/java/edu/ilab/cs663/classification/ClassifierActivity.java)
 ![image](https://user-images.githubusercontent.com/11790686/191135873-2a2589a8-5b97-471b-aad2-f8680fa677b7.png)
 
-### The CNN classification Model file and Labels file
+## The CNN classification Model file and Labels file
 * The model file is found in /app/src/main)/assets/ folder and is called model.tflite  (it is a TFlite model and is NOT READABLE)
 * The corresponding labels file  is in the same assets folder and is called [labels.txt](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/assets/labels.txt)
 
 ### This is the base Activity class in this application dealing with Classification.  See above for an example of this activity running.
 
-#### Classifier Activity extends [du.ilab.cs663.classification.CameraActivity] 
+## ClassifierActivity extends [edu.ilab.cs663.classification.CameraActivity] 
 (https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/java/edu/ilab/cs663/classification/CameraActivity.java) 
 
-The CameraActivity class is responsible for actually capturing the images shown in the Preview in the interface.   The CameraActivity has a special callback method that is called whenever there is a new image captured and displayed in the preview called:
+The CameraActivity class is responsible for actually capturing the images shown in the Preview in the interface.   The CameraActivity has a special callback method that is called whenever there is a new image captured and displayed in the preview called.  **It also calls the processImage method of the ClassifierActivity**. 
 
 
 > ` /** Callback for android.hardware.Camera API */ `
@@ -19,9 +19,14 @@ The CameraActivity class is responsible for actually capturing the images shown 
 
 > `  public void onPreviewFrame(final byte[] bytes, final Camera camera) {`
 
-### processImage method - first step, grab image captures and resize
+> > > `           **A bunch of code then calls ClassifierActivity's  processImage()  method** `
 
-Inside this method it makes a call to ClassifierActivity's _**processImage **_method which is the MAIN method for any processing of the image.  As can be seen from the comments before this method it is using an ML model to perform classification.  The first part of this method grabs the rgbImage captured and being displayed in the preview as shown here.  This is the line of code that reads
+
+
+
+## processImage method - first step, grab image captures and resize
+
+The **processImage ** method  is the MAIN method for any processing of the image.  As can be seen from the comments before this method it is using an ML model to perform classification.  The first part of this method grabs the rgbImage captured and being displayed in the preview as shown here.  This is the line of code that reads
 
 **`rgbFrameBitmap.setPixels(getRgbBytes(),0,0,previewWidth, 0,0,previewWidth,previewWidth);`** 
 
@@ -30,7 +35,8 @@ Inside this method it makes a call to ClassifierActivity's _**processImage **_me
 ![image](https://user-images.githubusercontent.com/11790686/191138669-9d489ba9-e938-4e4b-a908-fa07a2f6295b.png)
 
 
-### processImage method - second step optional add further preprocessing  & call the classifier model's recognizeImage method to run through model
+
+## processImage method - second step optional add further preprocessing  & call the classifier model's recognizeImage method to run through model
 NEXT, the following screenshot of the code shows that there is a place you might insert your own precprocessing code
 and this is followed by calling the recognizeImage method of the [Classifier ](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/java/edu/ilab/cs663/classification/tflite/Classifier.java)class
 which returns a set of "results".   Read the code base more to understand.
