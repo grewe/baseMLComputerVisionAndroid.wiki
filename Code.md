@@ -29,7 +29,7 @@ When this button is hit it brings up the [edu.ilab.cs663.localize.DetectorActivi
 
 What this shows is the application of a Object Detection model (specifically MobileNet architecture-small network)  to detect one of the COCO objects like person, dog, airplane, etc (COCO is a dataset of common objects, the earlier version with only 80 objects)  (see [labelmap.txt](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/assets/labelmap.txt) in the assets folder)  on the images being captured by the application in the preview window.  NOTE in this case it is detecting not one but 2 people, actually this is the same person see how the bounding boxes over lap, but, it is including more of the person in one case and in the other just the head.  Oddly this (not so good model) thinks the large bounding box has a refrigerator in it. In all cases the certainty is not very high (but, it is more certain there is a refrigerator than a person--yikes!  someone retrain this model!)
 
-### ![image](https://user-images.githubusercontent.com/11790686/191387954-5d40e25e-6fb9-44f4-9c91-2de2cb0f8fe6.png) **Read about the [DetectorActivity](https://github.com/grewe/baseMLComputerVisionAndroid/wiki/Object-Detection-Interface)DetectorActivity.**
+### ![image](https://user-images.githubusercontent.com/11790686/191387954-5d40e25e-6fb9-44f4-9c91-2de2cb0f8fe6.png) **Read about the [DetectorActivity](https://github.com/grewe/baseMLComputerVisionAndroid/wiki/Object-Detection-Interface).**
 
 
 # ImageProcessing ("IP")
