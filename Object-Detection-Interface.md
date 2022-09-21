@@ -72,12 +72,23 @@ LAST, in this code block in purple is code to read in the threshold that will be
 
 
 
-## processImage method - third step Display the recognition results
-As can be seen the next block of code runs in its own thread to display the recognition results in the bottom of the
-interface saying with what certainty it thinks the image is a daisy, etc. (our flower model).  It also writes out the image
-to a file on the device (croppedImage.png) and rewrites it for each new processed image --this is only done for debugging and is not necessary
+## processImage method - third step cycle through detections, filter based on certainty threshold and display the recognition results
+As can be seen the next block of code runs in its own thread to display the recognition results.
 
-![image](https://user-images.githubusercontent.com/11790686/191143164-859b8c12-3e2a-4df6-b00a-3919c42699b6.png)
+* FIRST, as shown in Grey is a for loop to cycle through the set of recognition detections found
+
+> * SECOND,  inside this loop, in the Green box of code, the bounding box of the current detection is extracted and also the confidence level of this detection.   A test is made if this confidence level is above the threshold and only if this is the case is it considered.
+
+> * THIRD, The code shown in the Orange box, represents the lines of code that are used purely for diagnostic purpose of writing out the first processed image's bounding box detection.
+
+> * FOURTH, shown in blue, this code saves the detection which passed the threshold test into a Linked list called mappedRecognitions.
+
+* FIFTH, shown in purple, AFTER FOR LOOP, this code uses an object called tracker which is an instance of a special class called [MultiBoxTracker](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/java/edu/ilab/cs663/localize/tracking/MultiBoxTracker.java) which is responsible for displaying in an OVERLAY on top of the displayed image all of the bounding boxes corresponding to the detections saved in mappedRecogntions (the detections that passed the confidence threshold test).  
+
+* SIXTH, shown in the red box, is code that will display in the bottom pull up interface information about how long it took to run the detection on this image, and info about the original image size and the input cropped image size. 
+
+
+![image](https://user-images.githubusercontent.com/11790686/191394526-f67da82a-03d8-4828-acb4-c56e9c60027e.png)
 
 
 
