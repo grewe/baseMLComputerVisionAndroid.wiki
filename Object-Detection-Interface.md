@@ -11,6 +11,8 @@ What this shows is the application of a Object Detection model (specifically Mob
 
 ## The Object Detection API Model file and Labels file
 * The model file is found in /app/src/main)/assets/ folder and is called [detect.tflite](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/assets/detect.tflite)  (it is a TFlite model and is NOT READABLE)
+* * This model is a SSD MobileNet model
+* * You will need to make modifications on the code to accomodate other models by making new classes in the [localize/tflite](https://github.com/grewe/baseMLComputerVisionAndroid/tree/master/app/src/main/java/edu/ilab/cs663/localize/tflite) package. See the following and[ an example that has code to support an EfficientDet-D0 model](https://github.com/grewe/covid_id)
 * The corresponding labels file  is in the same assets folder and is called [labelmap.txt](https://github.com/grewe/baseMLComputerVisionAndroid/blob/master/app/src/main/assets/labelmap.txt)
 
 ### This is the base Activity class in this application dealing with Detection (called localization by the Button interface).  See above for an example of this activity running.   All of the code is available in the [localize](https://github.com/grewe/baseMLComputerVisionAndroid/tree/master/app/src/main/java/edu/ilab/cs663/localize) package. 
